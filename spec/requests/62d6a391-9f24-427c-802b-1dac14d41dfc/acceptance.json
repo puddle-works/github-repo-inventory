@@ -1,0 +1,64 @@
+{
+  "criteria": [
+    {
+      "id": "AC1",
+      "tests": [
+        "AC1: an organisation's repos, newest push first, with every field",
+        "AC1: repos never pushed come last, and equal times sort by name",
+        "AC1: an internal repo, and a description over several lines, are shown plainly",
+        "paging: pages are joined, each asked for after the last cursor",
+        "recipe: the pattern takes both agreed phrases and captures the owner",
+        "recipe: every repo reaches the answer, not only the engine's first 20 lines",
+        "recipe: it reads the result its own run wrote, named by the owner as typed"
+      ],
+      "manual": [
+        {
+          "check": "Real read-only run() through gh for puddle-works: newest push first, the same number of repos as gh repo list puddle-works",
+          "by": "independent reviewer",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "AC2",
+      "tests": [
+        "AC2: a user's repos, asked for as the owner's own only",
+        "AC2: a login gh -F would retype is sent as text",
+        "AC2: the owner is named as GitHub spells it",
+        "recipe: the pattern takes both agreed phrases and captures the owner",
+        "recipe: every capture of the agreed phrases passes the recipe engine's shapes",
+        "recipe: it reads the result its own run wrote, named by the owner as typed",
+        "result: each owner keeps its own latest inventory"
+      ],
+      "manual": [
+        {
+          "check": "Real read-only run() through gh for a second owner, a user: the same number of repos as gh repo list",
+          "by": "independent reviewer",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "AC3",
+      "tests": [
+        "AC3: manifest found, none, or unreadable",
+        "AC1: an organisation's repos, newest push first, with every field"
+      ]
+    },
+    {
+      "id": "AC4",
+      "tests": [
+        "AC4: an owner with no repos the login can see gives no items",
+        "AC4: the recipe's empty answer is the agreed one"
+      ]
+    },
+    {
+      "id": "AC5",
+      "tests": [
+        "AC5: every gh call is a read-only GraphQL query",
+        "AC5: run writes no files: the tests run without write permission",
+        "AC5: the method writes only its result and one repo record per repo"
+      ]
+    }
+  ]
+}

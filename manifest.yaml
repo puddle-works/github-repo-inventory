@@ -1,0 +1,20 @@
+manifestVersion: 1
+name: "@puddleworks/repo-inventory"
+version: "2026.12.22.2"
+description: "For one GitHub owner, organisation or user, list every repo the gh login can see with its visibility, archived state, last push and description, and the name and version from the manifest.yaml on its default branch when there is one, newest push first; and for one repo or a whole owner, record a snapshot of branches, recent commits, open issues and pull requests and unchecked TODO.md items."
+repository: "https://github.com/puddle-works/github-repo-inventory"
+license: MIT
+visibility: private
+labels:
+  - puddlerouter-recipe
+  - effects-read
+additionalFiles:
+  - README.md
+  - LICENSE
+  - repo-inventory.app-definition.json
+models:
+  - repo_inventory.ts
+workflows:
+  - workflow-repo-inventory.yaml
+  - workflow-repo-inventory-recipe.yaml
+  - workflow-github-inventory-recipe.yaml

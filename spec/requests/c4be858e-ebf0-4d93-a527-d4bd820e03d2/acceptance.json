@@ -1,0 +1,139 @@
+{
+  "criteria": [
+    {
+      "id": "AC1",
+      "tests": [
+        "snapshot AC1: one line per repo not archived, newest commit first, then the archived count",
+        "snapshot AC1: with nothing archived there is no archived line, and every repo is shown",
+        "snapshot AC1: a repo with no commits, or no default branch, says so and comes last",
+        "snapshot AC1: the phrases reach this recipe only, and the older ones do not",
+        "snapshot AC1: the recipe runs snapshot with the owner and reads the record it wrote",
+        "snapshot AC1: a branch name or prefix can't break a line of the answer"
+      ],
+      "manual": {
+        "check": "Ran the phrase for puddle-works 3 times through a copy of the recipe engine's match and execute in a throwaway repo: a line per repo not archived, then the line saying how many archived repos were left out. A direct run afterwards held every repo, and its text was one line per repo not archived and the archived line.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC2",
+      "tests": [
+        "snapshot AC2: the counts are GitHub's totals of open issues and PRs, over 100 too"
+      ],
+      "manual": {
+        "check": "Compared every repo of both owners with gh issue list and gh pr list, repo by repo: 0 mismatches. One large public repo gave 1104 issues and 78 PRs, as GitHub search did.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC3",
+      "tests": [
+        "snapshot AC3: only branches starting with the prefix are listed, past the first 100 too",
+        "snapshot AC3: without a prefix every branch is listed with its head"
+      ]
+    },
+    {
+      "id": "AC4",
+      "tests": [
+        "snapshot AC4: an owner with no repos gives the agreed empty answer",
+        "snapshot AC4: an owner with only archived repos gets their number, not the empty answer"
+      ],
+      "manual": {
+        "check": "Ran snapshot for a real user with 0 public repos: 0 items and a 37-character text, the length of the agreed answer.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC5",
+      "tests": [
+        "snapshot AC5: every gh call is a GraphQL query, never a change",
+        "snapshot AC5: it writes one record and no files"
+      ]
+    },
+    {
+      "id": "AC6",
+      "tests": [
+        "snapshot AC6: every field of a repo, and archived repos are kept",
+        "snapshot AC6: the first commit date of one, two and no commits",
+        "snapshot AC6: a first commit that GitHub says is not the last in the list fails",
+        "snapshot AC6: owners with more than 100 repos are read to the end",
+        "snapshot AC6: unchecked TODO.md items, nested ones too, but not in code blocks",
+        "snapshot AC6: code blocks that start on a bullet's line or in a quote",
+        "snapshot AC6: a TODO.md that is missing, a folder, binary or cut short"
+      ],
+      "manual": {
+        "check": "Compared all repos of both owners with gh repo list and GitHub's REST API: same repo sets and archived counts, and 0 mismatches in branch names and heads, commit counts, first and last commit dates, and whether TODO.md exists. TODO item text was not compared. A public repo with 312 branches and 12851 commits gave both counts right.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC7",
+      "tests": [
+        "snapshot AC7: OWNER/NAME gives that repo only, archived or not",
+        "snapshot AC7: record names are valid for swamp and never shared"
+      ],
+      "manual": {
+        "check": "Ran snapshot for one real repo with branchPrefix draft/: 1 item, stored under a part- name.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC8",
+      "tests": [
+        "snapshot AC8: asked again, it reads GitHub again"
+      ],
+      "manual": {
+        "check": "A repo created on GitHub between two of the reviewer's asks was in the later snapshot: one line more than before.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC9",
+      "tests": [
+        "snapshot AC9: an owner or repo GitHub does not know fails, and nothing is stored",
+        "snapshot AC9: what can't be an owner or a repo fails before any gh call",
+        "snapshot AC9: a fault at GitHub's end is tried once more, in both its forms",
+        "snapshot AC9: any other error is not tried again, and is passed on",
+        "snapshot AC9: an answer in part, or with a repo missing, fails and stores nothing",
+        "snapshot AC9: when GitHub does not answer, it stops at the deadline and says so",
+        "snapshot AC9: one deadline covers all calls, a second try too",
+        "snapshot AC9: when one call fails, the others are ended"
+      ],
+      "manual": {
+        "check": "Real runs: an unknown owner and an unknown repo each failed with the message and added no record. With a gh that never answers, the engine's run failed after 9.3 s and the stored version did not move. A public owner with 236 repos failed at 7.5 s and said so.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    },
+    {
+      "id": "AC10",
+      "manual": {
+        "check": "Timed match plus execute through the engine copy, 3 runs each: puddle-works 4.2, 4.5 and 4.4 s; a second owner 4.3, 4.2 and 4.6 s. 'repo inventory for', the other recipe: 3.3 to 5.4 s over 4 runs, 2 of them on the old version. puddlerouter's own time is not included.",
+        "by": "independent reviewer",
+        "passed": true
+      },
+      "tests": []
+    },
+    {
+      "id": "AC11",
+      "tests": [
+        "recipe: the pattern takes both agreed phrases and captures the owner",
+        "recipe: it runs the model's run method with the owner",
+        "recipe: every repo reaches the answer, not only the engine's first 20 lines",
+        "recipe: it reads the result its own run wrote, named by the owner as typed",
+        "AC1: an organisation's repos, newest push first, with every field"
+      ],
+      "manual": {
+        "check": "Asked 'repo inventory for' for both owners on origin/main's code and on the candidate, through the engine copy: the answers were byte-identical. behaviour_test.ts is not in the diff.",
+        "by": "independent reviewer",
+        "passed": true
+      }
+    }
+  ]
+}

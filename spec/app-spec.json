@@ -1,0 +1,62 @@
+{
+  "apiVersion": "puddleworks.dev/app-spec/v1",
+  "kind": "AppSpec",
+  "name": "repo-inventory",
+  "title": "Repo portfolio inventory",
+  "specification": {
+    "purpose": "For one GitHub owner, organisation or user, list every repo the gh login can see with its visibility, archived state, last push and description, and the name and version from the manifest.yaml on its default branch when there is one, newest push first. A second method, snapshot, records one repo or every repo of an owner in more detail: branches, recent commits, open issues and PRs, and unchecked TODO.md items.",
+    "inputs": [
+      {
+        "name": "owner",
+        "type": "string",
+        "description": "The GitHub organisation or user login whose repos to list (puddle-works, octo-org)",
+        "required": true
+      }
+    ],
+    "output": "One typed record per repo the owner owns that the gh login can see, forks and archived repos included (for a user, not repos they only collaborate on): owner, name, visibility (public, private or internal), whether it is archived, its last pushed time, its description, and the name and version from manifest.yaml at the repo root on the default branch, or none when there is no such file. A manifest.yaml that is not valid YAML, or has no name or version, gives none for what is missing and is marked unreadable. Plus one inventory record for the owner listing those repos newest push first, with one line of text each, which the recipe shows: name, visibility, archived when it is, last push, the manifest name and version or manifest: none, and the description. An owner with no repos the login can see gives an empty inventory. A repo deleted or renamed since an earlier run keeps its old record but is not in the new inventory. An owner GitHub does not know fails the run with \"GitHub has no user or organisation named OWNER.\" The snapshot method writes one snapshot per ask: every repo asked for, with its visibility, description, default branch, branch names and heads (all, or those starting with a prefix), 10 most recent commits, commit count, first and last commit dates, exact counts of open issues and PRs with the 100 most recently updated of each, and unchecked TODO.md items; and the text the github inventory recipe shows, one line per repo that is not archived and how many archived ones were left out. It writes nothing unless everything was read.",
+    "outOfScope": [
+      "Release, CI and registry status (see #99)",
+      "Cloning repos",
+      "Creating or changing repos, branches, issues or PRs",
+      "Triage or ranking of issues"
+    ],
+    "settings": [],
+    "recipe": {
+      "examples": [
+        {
+          "phrase": "repo inventory for puddle-works",
+          "answer": "Every puddle-works repo with its visibility, archived state, last push, description and manifest name and version where there is one."
+        },
+        {
+          "phrase": "repo inventory for octo-org",
+          "answer": "The same inventory for the octo-org repos."
+        }
+      ],
+      "pieces": [
+        {
+          "name": "owner",
+          "shape": "word"
+        }
+      ],
+      "whenEmpty": "That owner has no repos I can see."
+    },
+    "recordedBy": "owner",
+    "recordedAt": "2026-11-30T17:55:24.088Z"
+  },
+  "delivery": {
+    "method": "packaged_script"
+  },
+  "source": {
+    "url": "http://127.0.0.1:3002/requests/62d6a391-9f24-427c-802b-1dac14d41dfc",
+    "version": 1,
+    "specHash": "deb328572ffabd132fecdc9614dccaa6ba68e190fb8f00d76db1b16e869ff8d0"
+  },
+  "requests": [
+    {
+      "id": "c4be858e-ebf0-4d93-a527-d4bd820e03d2",
+      "url": "http://127.0.0.1:3002/requests/c4be858e-ebf0-4d93-a527-d4bd820e03d2",
+      "version": 2,
+      "specHash": "f3937da8365fe41ac780ed615ba285b2b8adc3af8bcf6344cc6dec440f2a79eb"
+    }
+  ]
+}

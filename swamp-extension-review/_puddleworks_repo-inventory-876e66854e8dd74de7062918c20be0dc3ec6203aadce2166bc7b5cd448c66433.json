@@ -1,0 +1,82 @@
+{
+  "extension": "@puddleworks/repo-inventory",
+  "version": "2026.12.22.2",
+  "reviewedAt": "2026-12-22T19:49:55Z",
+  "dimensions": [
+    {
+      "id": "credentials-secrets",
+      "verdict": "pass",
+      "note": "No token is read, passed or stored; gh uses its own sign-in. The copy was searched again for tokens and home paths: none. (rest carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "logging-quality",
+      "verdict": "pass",
+      "note": "Info logs on entry and completion, with placeholders; only the owner and a count are logged. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "error-handling",
+      "verdict": "pass",
+      "note": "In snapshot, every failure throws before the one writeResource. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "testing-completeness",
+      "verdict": "pass",
+      "note": "75 tests pass on this commit; the test changes are example names only. Gaps carried from the review of 2026.12.22.1: no test has a quoted fence inside an unquoted block, or an unclosed block that starts on a bullet's line."
+    },
+    {
+      "id": "idempotency-resilience",
+      "verdict": "pass",
+      "note": "Read-only; snapshot makes one write at the end, with one retry for server faults inside the deadline. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "api-contracts",
+      "verdict": "pass",
+      "note": "Answers are checked with zod; repos and branches are paged. The undocumented history cursor is refused unless GitHub says it is the end. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "resource-management",
+      "verdict": "pass",
+      "note": "The abort kills gh and cancels its streams; timer and listener are removed. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "published-surface-hygiene",
+      "verdict": "pass",
+      "note": "Every file, the commit and the built package were searched for account names, emails, thread links, home paths and private repo names: none beyond the package and collective names."
+    },
+    {
+      "id": "schema-strictness",
+      "verdict": "pass",
+      "note": "No passthrough; every snapshot field is written with real data, and cut marks a shortened list. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "lifetime-gc",
+      "verdict": "pass",
+      "note": "snapshot: infinite lifetime, last 10 kept, as the README says. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "crud-completeness",
+      "verdict": "na",
+      "note": "A read-only inventory: it has no resource to create, update or delete. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "preflight-checks",
+      "verdict": "na",
+      "note": "No mutating method. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "instance-names",
+      "verdict": "pass",
+      "note": "snapshot-OWNER, part-HASH, result- and repo- names can't collide; the prefix is hashed. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "data-access",
+      "verdict": "na",
+      "note": "No method reads stored data back. (carried from the review of 2026.12.22.1)"
+    },
+    {
+      "id": "version-upgrades",
+      "verdict": "pass",
+      "note": "2026.12.22.2 in the model, the manifest and a new last upgrades entry, which returns the attributes unchanged; the 2026.12.22.1 entry is kept."
+    }
+  ]
+}

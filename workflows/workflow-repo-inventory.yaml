@@ -1,0 +1,35 @@
+id: 564daacd-3461-48b7-b813-968f34cc978f
+name: "@puddleworks/repo-inventory"
+description: "For one GitHub owner, organisation or user, list every repo the gh login can see with its visibility, archived state, last push and description, and the name and version from the manifest.yaml on its default branch when there is one, newest push first."
+version: 1
+tags:
+  puddle: "true"
+  maxReruns: "5"
+  maxWallClock: "30m"
+
+inputs:
+  type: object
+  properties:
+    owner:
+      type: string
+      description: "The GitHub organisation or user login whose repos to list (puddle-works, octo-org)"
+  required:
+    - owner
+
+jobs:
+  - name: main
+    description: "Run repo-inventory once with the user's inputs."
+    dependsOn: []
+    weight: 0
+    steps:
+      - name: run
+        description: "List the owner's repos the gh login can see, newest push first, and write the result and one record per repo."
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+        task:
+          type: model_method
+          modelIdOrName: repo-inventory-model
+          methodName: run
+          inputs:
+            owner: ${{ inputs.owner }}

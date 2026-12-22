@@ -1,0 +1,102 @@
+{
+  "format": "puddleworks.dev/outcome-spec/v1",
+  "request": {
+    "id": "62d6a391-9f24-427c-802b-1dac14d41dfc",
+    "title": "Repo portfolio inventory",
+    "initialDescription": "(left out: it held private thread links)",
+    "currentProcess": "(left out: it held commands from private sessions)",
+    "url": "http://127.0.0.1:3002/requests/62d6a391-9f24-427c-802b-1dac14d41dfc"
+  },
+  "specification": {
+    "version": 1,
+    "problemStatement": "To get a picture of my repos I run gh repo list for puddle-works and octo-org by hand, pipe it through jq for visibility, archived state and last push, and then fetch each repo's manifest.yaml with gh api to read its name and version. It takes a loop per owner and the results are lost as soon as the terminal scrolls.",
+    "desiredOutcome": "A swamp behavior, @puddleworks/repo-inventory, that for one GitHub owner lists every repo with its visibility, archived state, last push, description and, when it has a manifest.yaml, the extension name and version from it, stored as typed records. A recipe answers \"repo inventory for puddle-works\" without calling a model.",
+    "scope": {
+      "in": [
+        "One GitHub owner (organisation or user), for example puddle-works or octo-org",
+        "Every repo the gh login can see: name, visibility, archived, last pushed time, description",
+        "name and version read from manifest.yaml on the default branch when the file exists",
+        "Typed records in swamp data, one per repo",
+        "The answer: the repos with these fields, newest push first"
+      ],
+      "out": [
+        "Branches, issues, PRs, commit history and TODOs (see #100)",
+        "Release, CI and registry status (see #99)",
+        "Cloning repos",
+        "Creating or changing repos"
+      ]
+    },
+    "constraints": [
+      "Read-only: it changes nothing but its own swamp data",
+      "Answered without calling any model",
+      "Uses the existing gh login; no credentials are recorded"
+    ],
+    "assumptions": [
+      "gh is logged in and can see the owner's repos",
+      "Owners have at most a few hundred repos"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC1",
+        "text": "Asked \"repo inventory for puddle-works\", it lists every puddle-works repo with visibility, archived state, last push and description, newest push first"
+      },
+      {
+        "id": "AC2",
+        "text": "Asked \"repo inventory for octo-org\", it does the same for octo-org"
+      },
+      {
+        "id": "AC3",
+        "text": "Repos with a manifest.yaml show the name and version from it; repos without one show none"
+      },
+      {
+        "id": "AC4",
+        "text": "When the owner has no repos the login can see, the answer is \"That owner has no repos I can see.\""
+      },
+      {
+        "id": "AC5",
+        "text": "It writes nothing outside swamp data"
+      }
+    ],
+    "recipe": {
+      "examples": [
+        {
+          "phrase": "repo inventory for puddle-works",
+          "answer": "Every puddle-works repo with its visibility, archived state, last push, description and manifest name and version where there is one."
+        },
+        {
+          "phrase": "repo inventory for octo-org",
+          "answer": "The same inventory for the octo-org repos."
+        }
+      ],
+      "pieces": [
+        {
+          "name": "owner",
+          "shape": "word"
+        }
+      ],
+      "whenEmpty": "That owner has no repos I can see.",
+      "candidateExtensions": []
+    },
+    "effects": {
+      "kind": "read",
+      "changes": []
+    }
+  },
+  "agreement": {
+    "agreedBy": {
+      "name": "owner",
+      "email": ""
+    },
+    "agreedAt": "2026-11-30T17:55:24.088Z",
+    "specHash": "deb328572ffabd132fecdc9614dccaa6ba68e190fb8f00d76db1b16e869ff8d0"
+  },
+  "participants": [
+    {
+      "role": "outcome_owner",
+      "name": "owner",
+      "email": ""
+    }
+  ],
+  "openQuestions": [],
+  "exportedAt": "2026-12-11T15:57:12.369Z"
+}

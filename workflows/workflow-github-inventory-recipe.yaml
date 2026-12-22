@@ -1,0 +1,28 @@
+id: a3fcca89-1e2f-4d37-8f49-215bac3aacb8
+name: "@puddleworks/github-inventory-recipe"
+description: "Read one GitHub owner's repos, store a snapshot and answer each repo's visibility, default branch, branch, issue and PR counts and last commit date, without calling a model."
+version: 1
+tags:
+  maxReruns: "3"
+  maxWallClock: "1m"
+  puddlerouterRecipe: '{"id":"github-inventory","extension":"@puddleworks/repo-inventory","pattern":"^github inventory for ([A-Za-z0-9_-]{1,39})(?: ?[?.!]+)?$","dataName":"snapshot-{owner}","inputs":{"owner":{"capture":1,"as":"word"}},"each":{"path":"items","line":"{text}"},"template":"{text}","empty":"No repositories found for that owner.","source":{"url":"http://127.0.0.1:3002/requests/c4be858e-ebf0-4d93-a527-d4bd820e03d2","version":2}}'
+
+inputs:
+  type: object
+  properties:
+    owner:
+      type: string
+      description: "The GitHub organisation or user whose repos to read (puddle-works, octo-org)"
+  required:
+    - owner
+
+jobs:
+  - name: main
+    steps:
+      - name: snapshot
+        task:
+          type: model_method
+          modelIdOrName: repo-inventory-model
+          methodName: snapshot
+          inputs:
+            owner: ${{ inputs.owner }}

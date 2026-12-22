@@ -1,0 +1,28 @@
+id: d5b6fe78-97d8-48c5-8aab-8229f6ebd86e
+name: "@puddleworks/repo-inventory-recipe"
+description: "List one GitHub owner's repos with visibility, archived state, last push, manifest and description, without calling a model."
+version: 1
+tags:
+  maxReruns: "3"
+  maxWallClock: "1m"
+  puddlerouterRecipe: '{"id":"repo-inventory","extension":"@puddleworks/repo-inventory","pattern":"^repo inventory for ([A-Za-z0-9_-]{1,39})(?: ?[?.!]+)?$","dataName":"result-{owner}","inputs":{"owner":{"capture":1,"as":"word"}},"each":{"path":"items","line":"{text}"},"template":"{text}","empty":"That owner has no repos I can see.","source":{"url":"http://127.0.0.1:3002/requests/62d6a391-9f24-427c-802b-1dac14d41dfc","version":1}}'
+
+inputs:
+  type: object
+  properties:
+    owner:
+      type: string
+      description: "The GitHub organisation or user login whose repos to list (puddle-works, octo-org)"
+  required:
+    - owner
+
+jobs:
+  - name: main
+    steps:
+      - name: run
+        task:
+          type: model_method
+          modelIdOrName: repo-inventory-model
+          methodName: run
+          inputs:
+            owner: ${{ inputs.owner }}
